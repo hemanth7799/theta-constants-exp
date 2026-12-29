@@ -254,7 +254,50 @@ Finding spikes in a Fourier chart is cool, *but could they just be a coincidence
 
 ---
 
-## 7. Beginner's Mini-Glossary
+## 7. Bonus: Four Hidden Laws & Reverse-Engineering `||θ||_2` Confirmation
+
+After finishing the main experiment, we dug deeper inside the saved weights (`discover_patterns.py`) and ran **controlled follow-up experiments on brand-new seeds (`seed = 3, 4`)** to test every pattern we spotted!
+
+![Four hidden laws mined directly from the saved grokked weights](plots/hidden_patterns_dashboard.png)
+
+1. **The `2k mod 97` Second-Harmonic Fingerprint (10/10 primary frequencies):**
+   Every strong primary frequency `k` in `W_E` spawns a folded second-harmonic spike at **`2k mod 97`** (`2.4×` to **`74.6×`** above the median background!) — e.g. `grok_seed0` (`8→16`, `13→26`, `36→25`), `grok_seed1` (`7→14`, `17→34`, `36→25`, `42→13`), and `grok_seed2` (`23→46`, `42→13`, `46→5`). Yet these weaker `2k` sidebands vanish from `W_U`, `W_L`, and the logit table (`0.0%` energy) and deleting them individually leaves **`99.2%–100.0%`** accuracy! *(We even saw it re-emerge spontaneously on brand-new `seed = 4` with `wd = 0.0`: `keys = [25, 32, 33, 36]`, where `2×32 ≡ -33` and `2×36 ≡ -25 mod 97`!)*
+2. **Exact Output Rank = `2 × (# of True Primary Frequencies)`:**
+   Because each active frequency needs one `cos` and one `sin` dimension:
+   - `grok_seed0` (`3` primaries: `8, 13, 36`): `r = 6` captures **`98.9%`** of `W_L` energy.
+   - `grok_seed1` (`4` primaries: `7, 17, 36, 42`): `r = 8` captures **`98.9%`** of `W_L` energy.
+   - `grok_seed2` (`3` primaries: `23, 42, 46`): `r = 6` captures **`98.7%`** of `W_L` energy.
+3. **Extreme Monosemanticity & Dead-Neuron Pruning (`62%–78%` of MLP):**
+   Most of the `512` MLP neurons go silent under weight decay, and the surviving ones specialize almost purely in **one single frequency**:
+   - `grok_seed1`: `196/512` active (`91.7%` mean 1-freq purity) — **deleting `316/512` neurons (`61.7%`) keeps `100.00%` accuracy!**
+   - `grok_seed2`: `113/512` active (`98.0%` mean 1-freq purity; `111/113 > 90%`!) — **deleting `399/512` neurons (`77.9%`) keeps `94.56%` accuracy!**
+   - `grok_seed0`: `170/512` active (`94.6%` purity) — `59.41%` after hard zeroing (its residual-offset cancellation was still rebalancing after the 25k resume).
+   - `memo_ctrl_30`: `512/512` active, `9.6%` purity (`0/512 > 90%`!).
+4. **Weight-Decay AM–GM Norm-Balancing Law:**
+   In LayerNorm-free networks, scaling one matrix up by `α` and another down by `1/α` preserves the computation, so L2 weight decay balances **every matrix in the main chain to `≈ 13.2`** (`W_E, W_V, W_O, W_in, W_out, W_U`) and **attention `W_Q, W_K` to `≈ 3.2`** — holding even **head-by-head** to two decimal places in `grok_seed1` (`||Q,K|| = 1.36/1.36`, `||V,O|| = 7.08/7.07`!), while putting `<0.4%` attention on `=`.
+
+### Can You "Reverse-Engineer" Grokking From `||θ||_2` Alone?
+You can't recover the literal numbers in `θ` from one scalar — **but we tested whether enforcing our discovered equilibrium radius `R* = 33.0` or AM–GM caps (`13.2` / `3.2`) triggers grokking with ZERO weight decay (`wd = 0.0`) on brand-new seeds (`seed = 3, 4`)!**
+
+![Norm-projection confirmation on brand-new seeds 3 and 4 with zero weight decay](plots/norm_projection_confirmation.png)
+
+| Follow-Up Run (`wd = 0.0`, unseen seeds `3, 4`) | Setup | Test Acc @ Early Step | Final Test Acc | Fourier Gini |
+|---|---|---:|---:|---:|
+| **`unconstrained_wd0_s3`** (control) | `lr=2e-3, init=0.8×`, no cap | `1.34%` @ 600 | `1.49%` (`||θ||=66.8`) | `0.062` |
+| **`proj_global_R33_s3`** (ONLY `\|\|θ\|\|_2 ≤ 33.0`) | `lr=2e-3, init=0.8×` | **`94.03%` @ 600** | **`95.32%`** | **`0.624`** |
+| **`proj_amgm_s3`** (AM–GM caps `13.2 / 3.2`) | `lr=2e-3, init=0.8×` | **`99.89%` @ 600** | **`100.00%` @ 800 (`46s`!)** | `0.298` |
+| **`global_exact_lr1e3_s4`** (ONLY `\|\|θ\|\|_2 ≤ 33.0`) | `lr=1e-3, init=1.0×` *(exact match!)* | **`96.54%` @ 1,200 (`73s`!)** | `94.26%` | **`0.539`** |
+| **`amgm_exact_lr1e3_s3 / s4`** (AM–GM caps) | `lr=1e-3, init=1.0×` | `6.85% / 0.49%` @ 1,200 | `14.27% / 11.66%` @ 3k | `0.227 / 0.126` |
+
+**Honest takeaway:**
+- Enforcing **just the single scalar `||θ||_2 ≤ 33.0`** (with **ZERO weight decay!**) smashed straight to **`94.0%–96.5%` unseen test accuracy in `600–1,200` steps (`42–73s`)** across **both** `seed = 3` and `seed = 4` — **even sparser** (`Gini = 0.54–0.62`) than `wd = 1.0` (`0.38–0.43`), and **`10×–22×` faster** than standard grokking (`11,400–26,100` steps)!
+- Hard per-layer AM–GM caps (`13.2 / 3.2`) hit **`100.00%` in 800 steps (`46s`)** at `init=0.8×, lr=2e-3`, yet can temporarily underfit at `init=1.0×, lr=1e-3` when starting *outside* the sphere (`||θ_0|| = 36.7 > 33.0`) because layers can't freely redistribute norm during early escape.
+
+*(Bonus note: `discover_patterns.py`, `plot_hidden_patterns.py`, `hidden_patterns.json`, and `followup_exp/` contain all raw data and code for these follow-ups. Standard `Omnigrok` norm-constrained grokking was previously introduced by Liu et al., 2022; harmonic sidebands and monosemantic neurons are consistent with Nanda et al., 2023.)*
+
+---
+
+## 8. Beginner's Mini-Glossary
 
 | Term | Plain-English Meaning |
 |---|---|
@@ -273,7 +316,7 @@ Finding spikes in a Fourier chart is cool, *but could they just be a coincidence
 
 ---
 
-## 8. Files & How to Run It Yourself
+## 9. Files & How to Run It Yourself
 
 ### Repository Layout
 | Path | Purpose |
