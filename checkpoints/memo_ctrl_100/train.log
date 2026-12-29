@@ -1,0 +1,4 @@
+[memo_ctrl_100] start | seed=100 wd=0.0 train_frac=1.0 n_train=9409 n_test=0
+[memo_ctrl_100] step   500 | tr_loss=0.0004 tr_acc=100.00% | te_loss=   n/a te_acc=   n/a | ||θ||=51.96 | t=270.8s
+[memo_ctrl_100] step  1000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=   n/a te_acc=   n/a | ||θ||=53.79 | t=538.0s
+[memo_ctrl_100] DONE at step 1100 | memo=300 grok=None | tr_acc=100.00% te_acc=nan% | elapsed=592.5s

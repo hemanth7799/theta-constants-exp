@@ -1,0 +1,51 @@
+[grok_seed2] start | seed=2 wd=1.0 train_frac=0.3 n_train=2823 n_test=6586
+[grok_seed2] step   500 | tr_loss=0.3504 tr_acc= 95.64% | te_loss=23.2038 te_acc=  0.67% | ||θ||=55.51 | t=82.8s
+[grok_seed2] step  1000 | tr_loss=0.0156 tr_acc= 99.43% | te_loss=34.7903 te_acc=  0.74% | ||θ||=62.85 | t=186.7s
+[grok_seed2] step  1500 | tr_loss=0.0059 tr_acc= 99.96% | te_loss=31.0286 te_acc=  0.79% | ||θ||=64.63 | t=268.9s
+[grok_seed2] step  2000 | tr_loss=0.0001 tr_acc=100.00% | te_loss=43.7572 te_acc=  1.00% | ||θ||=67.82 | t=359.4s
+[grok_seed2] step  2500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=54.4714 te_acc=  0.99% | ||θ||=61.00 | t=508.6s
+[grok_seed2] step  3000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=53.5428 te_acc=  1.00% | ||θ||=53.64 | t=677.5s
+[grok_seed2] step  3500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=51.1276 te_acc=  1.09% | ||θ||=50.71 | t=847.3s
+[grok_seed2] step  4000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=48.9688 te_acc=  1.14% | ||θ||=49.59 | t=1009.6s
+[grok_seed2] start | seed=2 wd=1.0 train_frac=0.3 n_train=2823 n_test=6586
+[grok_seed2] step   500 | tr_loss=0.3504 tr_acc= 95.64% | te_loss=23.2038 te_acc=  0.67% | ||θ||=55.51 | t=80.6s
+[grok_seed2] step  1000 | tr_loss=0.0156 tr_acc= 99.43% | te_loss=34.7903 te_acc=  0.74% | ||θ||=62.85 | t=160.3s
+[grok_seed2] step  1500 | tr_loss=0.0059 tr_acc= 99.96% | te_loss=31.0286 te_acc=  0.79% | ||θ||=64.63 | t=242.3s
+[grok_seed2] step  2000 | tr_loss=0.0001 tr_acc=100.00% | te_loss=43.7572 te_acc=  1.00% | ||θ||=67.82 | t=324.7s
+[grok_seed2] step  2500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=54.4714 te_acc=  0.99% | ||θ||=61.00 | t=408.4s
+[grok_seed2] step  3000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=53.5428 te_acc=  1.00% | ||θ||=53.64 | t=488.8s
+[grok_seed2] step  3500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=51.1276 te_acc=  1.09% | ||θ||=50.71 | t=574.4s
+[grok_seed2] step  4000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=48.9688 te_acc=  1.14% | ||θ||=49.59 | t=654.3s
+[grok_seed2] step  4500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=46.8834 te_acc=  1.29% | ||θ||=49.02 | t=734.0s
+[grok_seed2] step  5000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=44.8766 te_acc=  1.43% | ||θ||=48.61 | t=816.4s
+[grok_seed2] step  5500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=42.8825 te_acc=  1.47% | ||θ||=48.26 | t=896.5s
+[grok_seed2] step  6000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=40.9456 te_acc=  1.53% | ||θ||=47.92 | t=975.5s
+[grok_seed2] step  6500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=39.0584 te_acc=  1.76% | ||θ||=47.58 | t=1055.1s
+[grok_seed2] step  7000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=37.3313 te_acc=  2.06% | ||θ||=47.26 | t=1134.6s
+[grok_seed2] step  7500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=35.8494 te_acc=  2.20% | ||θ||=46.96 | t=1217.7s
+[grok_seed2] step  8000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=34.5970 te_acc=  2.31% | ||θ||=46.68 | t=1442.5s
+[grok_seed2] step  8500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=33.5146 te_acc=  2.34% | ||θ||=46.43 | t=1513.6s
+[grok_seed2] step  9000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=32.5401 te_acc=  2.49% | ||θ||=46.20 | t=1586.9s
+[grok_seed2] step  9500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=31.6332 te_acc=  2.57% | ||θ||=45.98 | t=1658.4s
+[grok_seed2] step 10000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=30.7932 te_acc=  2.69% | ||θ||=45.78 | t=1735.5s
+[grok_seed2] step 10500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=30.0010 te_acc=  2.64% | ||θ||=45.58 | t=1808.6s
+[grok_seed2] step 11000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=29.2454 te_acc=  2.78% | ||θ||=45.39 | t=1881.4s
+[grok_seed2] step 11500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=28.5030 te_acc=  2.99% | ||θ||=45.20 | t=1954.2s
+[grok_seed2] step 12000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=27.7579 te_acc=  3.10% | ||θ||=45.02 | t=2024.4s
+[grok_seed2] step 12500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=26.9661 te_acc=  3.28% | ||θ||=44.84 | t=2096.4s
+[grok_seed2] step 13000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=26.1087 te_acc=  3.55% | ||θ||=44.66 | t=2167.1s
+[grok_seed2] step 13500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=25.1441 te_acc=  3.96% | ||θ||=44.46 | t=2239.7s
+[grok_seed2] step 14000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=24.0471 te_acc=  4.54% | ||θ||=44.25 | t=2311.0s
+[grok_seed2] step 14500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=22.7477 te_acc=  5.27% | ||θ||=44.02 | t=2382.8s
+[grok_seed2] step 15000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=21.2079 te_acc=  6.07% | ||θ||=43.75 | t=2453.6s
+[grok_seed2] step 15500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=19.4129 te_acc=  7.53% | ||θ||=43.43 | t=2524.9s
+[grok_seed2] step 16000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=17.3862 te_acc=  9.03% | ||θ||=43.05 | t=2596.0s
+[grok_seed2] step 16500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=15.0141 te_acc= 12.54% | ||θ||=42.60 | t=2666.6s
+[grok_seed2] step 17000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=12.3418 te_acc= 17.17% | ||θ||=42.04 | t=2738.7s
+[grok_seed2] step 17500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=9.4079 te_acc= 24.51% | ||θ||=41.37 | t=2810.1s
+[grok_seed2] step 18000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=6.0278 te_acc= 38.32% | ||θ||=40.53 | t=2880.7s
+[grok_seed2] step 18500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=2.2824 te_acc= 64.61% | ||θ||=39.23 | t=2950.1s
+[grok_seed2] step 19000 | tr_loss=0.0000 tr_acc=100.00% | te_loss=0.0299 te_acc= 98.97% | ||θ||=36.50 | t=3024.4s
+[grok_seed2] step 19200 | tr_loss=0.0000 tr_acc=100.00% | te_loss=0.0004 te_acc=100.00% | ||θ||=34.91 | t=3057.8s
+[grok_seed2] step 19500 | tr_loss=0.0000 tr_acc=100.00% | te_loss=0.0000 te_acc=100.00% | ||θ||=32.90 | t=3099.7s
+[grok_seed2] DONE at step 19500 | memo=800 grok=19200 | tr_acc=100.00% te_acc=100.00% | elapsed=3099.7s
