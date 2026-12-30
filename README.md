@@ -372,7 +372,30 @@ As shown in Panel 2 above, fast-stop runs (`<1,200` steps) start arched high at 
 
 ---
 
-## 10. Beginner's Mini-Glossary
+## 10. Bonus: Building a Zero-Training Network From Our 3 Constants (`build_synthetic_transformer.py`)
+
+We tested the ultimate engineering question: **if you take our 3 latent constants (`L* = 2.729 · p^(1/3)`, `k`, `Q* = 3.2`) and construct a brand-new `OneLayerTransformer` directly (0 gradient steps, 0 data seen!), how accurate is it?**
+
+![Zero-training Transformer constructed from our 3 constants + clock blueprint](plots/synthetic_zero_training_network.png)
+
+- **Honest control — 3 scalar constants *alone* (random weight directions):** **`0.92%`** accuracy on `p = 97` (`chance = 1.03%`). Three numbers by themselves don't specify *what* task to solve!
+- **3 constants + our discovered clock/trig blueprint (`0` training steps, `k = 4` *random* frequencies, randomly rotated into dense 128D coordinates!):**
+
+| Prime `p` | Total Equations `p²` | Predicted `L* = 2.729·p^(1/3)` | Result `R*` | Random `k=4` Freqs | **Zero-Training Accuracy** | Loss |
+|---:|---:|---:|---:|---|---:|---:|
+| `43` | `1,849` | `9.56` | `24.07` | `[1, 4, 14, 16]` | **`99.35%`** | `0.0386` |
+| `59` | `3,481` | `10.62` | `26.61` | `[10, 18, 25, 28]` | **`99.54%`** | `0.0184` |
+| `73` | `5,329` | `11.41` | `28.48` | `[7, 24, 31, 36]` | **`99.85%`** | `0.0196` |
+| **`97`** | **`9,409`** | **`12.54`** | **`31.21`** | `[14, 34, 44, 47]` | **`100.00%`** | `0.0112` |
+| **`113`** | **`12,769`** | **`13.19`** | **`32.79`** | `[7, 28, 36, 47]` | **`100.00%`** | `0.0050` |
+| **`131` (UNSEEN!)** | **`17,161`** | **`13.86`** | **`34.40`** | `[10, 18, 22, 65]` | **`99.93%`** | `0.0060` |
+| **`199` (UNSEEN!)** | **`39,601`** | **`15.93`** | **`39.42`** | `[9, 27, 42, 66]` | **`100.00%`** | `0.0069` |
+
+*(Compare our **0-step synthetic `p = 97`** model to our **11,700-step trained `grok_seed1`**: `L* = 12.5 vs 13.2`, `R* = 31.2 vs 32.8`, `Q* = 3.20 vs 3.27`, `r95(W_L) = 8 vs 8`, accuracy **`100.00% vs 100.00%`**! And sweeping `k = 1..6` explains why trained models always land around `k = 3–6`: `k = 1` stalls at **`42.2%`** due to `2ω` quadratic interference, while `k = 6` hits **`100.00%`** using just `96/512` neurons!)*
+
+---
+
+## 11. Beginner's Mini-Glossary
 
 | Term | Plain-English Meaning |
 |---|---|
@@ -391,7 +414,7 @@ As shown in Panel 2 above, fast-stop runs (`<1,200` steps) start arched high at 
 
 ---
 
-## 11. Files & How to Run It Yourself
+## 12. Files & How to Run It Yourself
 
 ### Repository Layout
 | Path | Purpose |
