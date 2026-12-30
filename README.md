@@ -335,7 +335,44 @@ Even as total parameter count grew from **`57k → 487k`**, these constants stay
 
 ---
 
-## 9. Beginner's Mini-Glossary
+## 9. Do All 13 Emergent Outputs Collapse to Just 1–3 Constants? (`n = 17` Models)
+
+Ignoring *every* training knob (`p`, `d_model`, `wd`, `train_frac`, `lr`, `seed`), we correlated **13 emergent outputs directly with each other** across all **17 converged models** (`14` sweep + `3` original `grok_seed0..2`) and ran **PCA** (`find_latent_constants.py`).
+
+![PCA collapse, 6-matrix chain flattening, and tightest emergent constants across 17 models](plots/latent_constants_pca.png)
+
+### Yes — Just **3 Latent Constants** Capture **`83.9%`** of ALL Emergent Variance
+| Principal Component | Variance Explained | What It Represents (Top Loadings) |
+|---|---:|---|
+| **PC1 — Compression Scale (`L*`)** | **`39.0%`** *(cum `39.0%`)* | `we_entropy_rank (+0.42)`, `L* (+0.37)`, `we_gini_energy (-0.36)`, `we_rank_95 (+0.36)` |
+| **PC2 — Clock Complexity (`k`)** | **`27.4%`** *(cum `66.5%`)* | `k (+0.44)`, `wl_rank_95 (+0.43)`, `wl_entropy_rank (+0.41)` |
+| **PC3 — Attention Tradeoff (`Q* ↔ \|\|W_pos\|\|`)** | **`17.4%`** *(cum **`83.9%`**)* | `\|\|W_pos\|\| (+0.56)`, `Q* (-0.51)`, `neuron_purity (+0.42)` |
+
+*(Adding PC4 reaches **`90.7%`**!)*
+
+### Emergent-to-Emergent Correlation Highlights (`n = 17` Models)
+![Emergent-to-emergent correlation matrix ignoring all training knobs](plots/emergent_corr_heatmap.png)
+
+- **`Q* ↔ ||W_pos||_F`:** **`r = -0.90`** ($R^2 = 0.802$) — as weight decay shrinks `W_Q, W_K` down from `~10 → ~3`, **`W_pos` grows to compensate** (`~1 → ~3.4`) so attention stays sharp!
+- **`k ↔ W_L` entropy rank:** **`r = +0.89`** | **`k ↔ W_L r@95%`:** **`r = +0.88`** (`rank = 2·k`!)
+- **`W_E` rank ↔ `W_E` Gini:** **`r = -0.83`** (sparser spectrum = lower rank, tightly coupled!)
+- **`L* ↔ W_E` entropy rank:** **`r = +0.72`** | **`L* ↔ W_E` Gini:** **`r = -0.68`**
+
+### The Tightest Universal Numbers Across All 17 Models (`CV = std / mean`)
+- **`R* / √(6L*² + 2Q*²)` = `1.024 ± 0.028`** *(CV = **`2.7%`**)*
+- **Fourier Energy Gini `Gini(E)` = `0.840 ± 0.031`** *(CV = **`3.7%`**, vs. `0.083` memo control!)*
+- **Neuron 1-frequency purity = `92.1% ± 3.6%`** *(CV = **`3.9%`**)*
+- **`L* / p^(1/3)` = `2.729 ± 0.117`** *(CV = **`4.3%`** — tighter than `L* / √(ln p)` at `6.7%`!)*
+- **`W_L` rank / `(2·k)` = `0.966 ± 0.076`** *(CV = **`7.9%`**)*
+
+### Even Tighter Among the 11 Settled Models (`final_step ≥ 1,200`)
+As shown in Panel 2 above, fast-stop runs (`<1,200` steps) start arched high at `W_in`, **then every settled run flattens straight onto `y = 1.00`:**
+- **Energy inside the 6-matrix chain (`6L*² / R*²`):** **`95.9% ± 1.6%`** *(CV = **`1.7%`**!)*
+- `W_V / L* = 0.984` *(CV **`1.4%`**)* · `W_O / L* = 0.994` *(CV **`2.5%`**)* · `W_out / L* = 1.022` *(CV **`3.2%`**)* · `W_U / L* = 0.953` *(CV **`5.0%`**)* · `W_E / L* = 0.987` *(CV **`5.1%`**)* · `W_in / L* = 1.060` *(CV **`6.4%`**)*
+
+---
+
+## 10. Beginner's Mini-Glossary
 
 | Term | Plain-English Meaning |
 |---|---|
@@ -354,7 +391,7 @@ Even as total parameter count grew from **`57k → 487k`**, these constants stay
 
 ---
 
-## 10. Files & How to Run It Yourself
+## 11. Files & How to Run It Yourself
 
 ### Repository Layout
 | Path | Purpose |
