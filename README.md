@@ -297,7 +297,45 @@ You can't recover the literal numbers in `θ` from one scalar — **but we teste
 
 ---
 
-## 8. Beginner's Mini-Glossary
+## 8. Multi-Axis Scaling Laws & Constant Correlations (16-Run Sweep)
+
+Using our fast, **100% unbiased** recipe (`lr = 3e-3`, `init_scale = 0.7`, real `weight_decay = wd`, no hard norm cap), we swept **4 independent axes** — prime modulus `p` (`43, 59, 73, 97, 113`), width `d_model` (`64, 96, 128, 160, 192`; `8.5×` range in parameter count!), weight decay `wd` (`0.25, 0.5, 1.0, 2.0, 4.0`), and `train_frac` (`0.25, 0.4, 0.6`), plus a seed replicate. **`14 / 16` converged cleanly to `100.00%` unseen test accuracy** (`wd = 0.25` reached `99.81%` at the 7,500-step cap; `train_frac = 0.25` reached `45.51%`).
+
+![Power-law scaling fits across 14 converged grokked models](plots/sweep_scaling_laws.png)
+
+### Five Statistically Significant Power-Law Relationships
+| Relationship | Fitted Law | $R^2$ | $p$-value | Plain-English Meaning |
+|---|---|---:|---:|---|
+| **`L*` vs. `p`** *(6-layer chain norm)* | $L^* = 3.00 \cdot p^{+0.304}$ | **`0.990`** | **`0.0004`*** | Almost exact **cube-root scaling** with clock size `p` — predicts `L*` within ~1%! |
+| **`grok_step` vs. `wd`** | $\text{step} = 1533 \cdot \text{wd}^{-1.026}$ | **`0.989`** | **`0.0053`*** | Exact **inverse law (`∝ 1/wd`)** — doubling weight decay cuts grokking time in half! |
+| **`R*` vs. `p`** *(total `\|\|θ\|\|_2`)* | $R^* = 5.10 \cdot p^{+0.401}$ | **`0.918`** | `0.0103`** | Total equilibrium norm grows smoothly with prime modulus `p`. |
+| **`active_neuron_frac` vs. `d_model`** | $\text{frac} = 19.5 \cdot d_{\text{model}}^{-0.730}$ | **`0.891`** | `0.0157`** | Making the MLP `3×` wider barely uses more neurons — the task needs a **fixed budget (~250–330 active neurons)**! |
+| **`grok_step` vs. `p`** *(fixed `train_frac=0.4`)* | $\text{step} \propto p^{-1.513}$ | **`0.869`** | `0.0210`** | Bigger `p` yields `0.4·p²` more training examples, triggering grokking faster (`3,100` @ `p=43` → `700` @ `p=113`). |
+
+### Striking Width Invariance (`d_model: 64 → 192`, `8.5×` more parameters!)
+Even as total parameter count grew from **`57k → 487k`**, these constants stayed **virtually flat**:
+- **`L*`:** `10.94 → 11.47 → 11.31 → 11.26 → 11.49` *(exponent `+0.032`, practically constant!)*
+- **`R*`:** `29.26 → 28.72 → 28.25 → 33.05 → 29.52` *(exponent `+0.055`)*
+- **`grok_step`:** exponent `-0.020`, **$R^2 = 0.000$** *(width doesn't speed up grokking!)*
+- **`neuron 1-freq purity`:** flat around **`91.6%`** *(exponent `+0.015`)*
+
+![Full Pearson correlation heatmap across hyperparameters and emergent constants](plots/sweep_correlation_heatmap.png)
+
+*(Subtle methodological catch: the positive correlation between `Q*` and `wd` in the heatmap is a **transient decay artifact** — high-`wd` runs grokked so fast [`400–700` steps] that `W_Q/W_K` hadn't finished decaying passively down to `~3.2` when training stopped 400 steps later! Runs that ran ≥1,400 steps tightened AM–GM chain balance down to **`1.1%–4.8%` CV**.)*
+
+### Four Universal Invariants Across ALL 14 Diverse Models
+![Universal structural invariants across all 14 diverse sweep models](plots/sweep_universal_invariants.png)
+
+| Invariant (across `p=43..113`, `d=64..192`, `wd=0.5..4.0`) | Mean ± Std | Range | CV (`std/mean`) |
+|---|---:|---:|---:|
+| **Neuron 1-frequency purity** | **`91.6% ± 3.5%`** | `84.1% – 97.1%` | **`0.038`** |
+| **Exact rank ratio `W_L r@95% / (2·k)`** | **`0.959 ± 0.082`** | `0.750 – 1.000` *(11/14 exact `1.00`!)* | **`0.086`** |
+| **`W_E` Fourier norm Gini** | **`0.535 ± 0.061`** | `0.421 – 0.645` | **`0.115`** |
+| **`2k mod p` harmonic enrichment** | **`27.5×` median** | **`5.0× – 123.0×`** *(14/14 positive!)* | — |
+
+---
+
+## 9. Beginner's Mini-Glossary
 
 | Term | Plain-English Meaning |
 |---|---|
@@ -316,7 +354,7 @@ You can't recover the literal numbers in `θ` from one scalar — **but we teste
 
 ---
 
-## 9. Files & How to Run It Yourself
+## 10. Files & How to Run It Yourself
 
 ### Repository Layout
 | Path | Purpose |
